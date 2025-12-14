@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Periodic Table of AI, ML & Data Science</title>
+    <title>Periodic Table of AI, ML and Data Science</title>
     <style>
         * {
             margin: 0;
@@ -12,10 +12,10 @@
             box-sizing: border-box;
         }
 
-```
+
     body {
         font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
         min-height: 100vh;
         padding: 20px;
         color: #fff;
@@ -29,7 +29,6 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
-        text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
     }
     
     .subtitle {
@@ -47,16 +46,13 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
     
     .periodic-table {
         display: grid;
-        grid-template-columns: repeat(18, 1fr);
-        gap: 3px;
+        grid-template-columns: repeat(18, minmax(65px, 1fr));
+        gap: 4px;
         margin-bottom: 20px;
-        min-width: 1400px;
     }
     
     .element {
         aspect-ratio: 1;
-        min-width: 70px;
-        min-height: 70px;
         border-radius: 6px;
         display: flex;
         flex-direction: column;
@@ -65,11 +61,12 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
         cursor: pointer;
         transition: all 0.3s ease;
         position: relative;
-        border: 1px solid rgba(255,255,255,0.1);
+        border: 1px solid rgba(255,255,255,0.15);
+        padding: 4px;
     }
     
     .element:hover {
-        transform: scale(1.15);
+        transform: scale(1.2);
         z-index: 100;
         box-shadow: 0 10px 40px rgba(0,0,0,0.5);
     }
@@ -83,27 +80,26 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
     }
     
     .element .symbol {
-        font-size: 1.3rem;
+        font-size: 1.2rem;
         font-weight: bold;
         line-height: 1.1;
     }
     
     .element .name {
-        font-size: 0.45rem;
+        font-size: 0.42rem;
         text-align: center;
-        padding: 0 2px;
         line-height: 1.2;
-        max-width: 100%;
-        overflow: hidden;
+        margin-top: 2px;
     }
     
     .empty {
         background: transparent;
         border: none;
+        min-height: 65px;
     }
     
     /* Category Colors */
-    .foundations { background: linear-gradient(145deg, #e74c3c, #c0392b); }
+    .fundamentals { background: linear-gradient(145deg, #e74c3c, #c0392b); }
     .classical-ml { background: linear-gradient(145deg, #3498db, #2980b9); }
     .deep-learning { background: linear-gradient(145deg, #9b59b6, #8e44ad); }
     .nlp { background: linear-gradient(145deg, #1abc9c, #16a085); }
@@ -118,64 +114,11 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
     .graph-nets { background: linear-gradient(145deg, #00e676, #00c853); color: #1a1a2e; }
     .recommender { background: linear-gradient(145deg, #ff4081, #f50057); }
     
-    /* Legend */
-    .legend {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 10px;
-        margin: 20px auto;
-        max-width: 1400px;
-    }
-    
-    .legend-item {
-        display: flex;
-        align-items: center;
-        gap: 6px;
-        font-size: 0.75rem;
-        padding: 5px 10px;
-        background: rgba(255,255,255,0.05);
-        border-radius: 20px;
-    }
-    
-    .legend-color {
-        width: 16px;
-        height: 16px;
-        border-radius: 3px;
-    }
-    
-    /* Lanthanide/Actinide style rows */
-    .special-rows {
-        display: grid;
-        grid-template-columns: repeat(15, 1fr);
-        gap: 3px;
-        margin: 15px auto;
-        max-width: 1100px;
-    }
-    
-    .special-label {
-        grid-column: span 18;
-        text-align: center;
-        padding: 10px;
-        font-size: 0.9rem;
-        color: #8892b0;
-        margin-top: 10px;
-    }
-    
-    .row-label {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.7rem;
-        color: #8892b0;
-        padding: 5px;
-    }
-    
     /* Tooltip */
-    .element::after {
+    .element[data-desc]:hover::after {
         content: attr(data-desc);
         position: absolute;
-        bottom: 105%;
+        bottom: 110%;
         left: 50%;
         transform: translateX(-50%);
         background: #1a1a2e;
@@ -183,28 +126,54 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
         padding: 8px 12px;
         border-radius: 6px;
         font-size: 0.7rem;
-        white-space: nowrap;
-        opacity: 0;
-        pointer-events: none;
-        transition: opacity 0.3s;
+        opacity: 1;
         z-index: 1000;
         border: 1px solid rgba(255,255,255,0.2);
-        max-width: 250px;
+        width: 200px;
         white-space: normal;
         text-align: center;
     }
     
-    .element:hover::after {
-        opacity: 1;
+    /* Special rows label */
+    .special-label {
+        text-align: center;
+        padding: 15px 10px 8px 10px;
+        font-size: 0.85rem;
+        color: #64ffda;
     }
     
-    .section-title {
-        grid-column: span 18;
-        text-align: center;
-        font-size: 0.8rem;
-        color: #64ffda;
-        padding: 8px;
-        margin-top: 5px;
+    .special-rows {
+        display: grid;
+        grid-template-columns: repeat(15, minmax(65px, 1fr));
+        gap: 4px;
+        max-width: 1050px;
+        margin: 0 auto 15px auto;
+    }
+    
+    /* Legend */
+    .legend {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+        margin: 25px auto;
+        max-width: 1400px;
+    }
+    
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.72rem;
+        padding: 6px 12px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 20px;
+    }
+    
+    .legend-color {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
     }
 
     .footer {
@@ -215,24 +184,22 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
     }
     
     .formula {
-        font-family: 'Times New Roman', serif;
+        font-family: Georgia, serif;
         font-style: italic;
         color: #64ffda;
     }
 </style>
-```
 
 </head>
 <body>
-    <h1>🧪 The Periodic Table of AI, ML & Data Science 🤖</h1>
-    <p class="subtitle">118 Elements of Intelligence — Organized by Family, Complexity & Application Domain</p>
+    <h1>The Periodic Table of AI, ML and Data Science</h1>
+    <p class="subtitle">118 Elements of Intelligence - Organized by Family, Complexity and Application Domain</p>
 
-```
+
 <div class="table-container">
-    <!-- Main Periodic Table -->
     <div class="periodic-table">
-        <!-- Period 1: Foundations -->
-        <div class="element foundations" data-desc="Artificial Intelligence - The grand pursuit of machine cognition">
+        <!-- Row 1 -->
+        <div class="element fundamentals" data-desc="Artificial Intelligence - The grand pursuit of machine cognition">
             <span class="number">1</span>
             <span class="symbol">Ai</span>
             <span class="name">Artificial Intelligence</span>
@@ -253,22 +220,22 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
         <div class="empty"></div>
         <div class="empty"></div>
         <div class="empty"></div>
-        <div class="element foundations" data-desc="Machine Learning - Systems that learn from data">
+        <div class="element fundamentals" data-desc="Machine Learning - Systems that learn from data">
             <span class="number">2</span>
             <span class="symbol">Ml</span>
             <span class="name">Machine Learning</span>
         </div>
         
-        <!-- Period 2: Core Learning Paradigms -->
-        <div class="element foundations" data-desc="Supervised Learning - Learning from labeled examples">
+        <!-- Row 2 -->
+        <div class="element fundamentals" data-desc="Supervised Learning - Learning from labeled examples">
             <span class="number">3</span>
             <span class="symbol">Sl</span>
-            <span class="name">Supervised Learning</span>
+            <span class="name">Supervised</span>
         </div>
-        <div class="element foundations" data-desc="Unsupervised Learning - Finding patterns without labels">
+        <div class="element fundamentals" data-desc="Unsupervised Learning - Finding patterns without labels">
             <span class="number">4</span>
             <span class="symbol">Ul</span>
-            <span class="name">Unsupervised Learning</span>
+            <span class="name">Unsupervised</span>
         </div>
         <div class="empty"></div>
         <div class="empty"></div>
@@ -280,47 +247,47 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
         <div class="empty"></div>
         <div class="empty"></div>
         <div class="empty"></div>
-        <div class="element foundations" data-desc="Deep Learning - Multi-layer neural networks">
+        <div class="element fundamentals" data-desc="Deep Learning - Multi-layer neural networks">
             <span class="number">5</span>
             <span class="symbol">Dl</span>
             <span class="name">Deep Learning</span>
         </div>
-        <div class="element foundations" data-desc="Reinforcement Learning - Learning through rewards">
+        <div class="element fundamentals" data-desc="Reinforcement Learning - Learning through rewards">
             <span class="number">6</span>
             <span class="symbol">Rl</span>
-            <span class="name">Reinfortic Learning</span>
+            <span class="name">Reinfortic</span>
         </div>
-        <div class="element foundations" data-desc="Transfer Learning - Applying knowledge across domains">
+        <div class="element fundamentals" data-desc="Transfer Learning - Applying knowledge across domains">
             <span class="number">7</span>
             <span class="symbol">Tl</span>
-            <span class="name">Transfer Learning</span>
+            <span class="name">Transfer</span>
         </div>
-        <div class="element foundations" data-desc="Self-Supervised Learning - Learning from data structure">
+        <div class="element fundamentals" data-desc="Self-Supervised Learning - Learning from data structure">
             <span class="number">8</span>
             <span class="symbol">Ss</span>
-            <span class="name">Self-Supervised</span>
+            <span class="name">Self-Super</span>
         </div>
-        <div class="element foundations" data-desc="Few-Shot Learning - Learning from minimal examples">
+        <div class="element fundamentals" data-desc="Few-Shot Learning - Learning from minimal examples">
             <span class="number">9</span>
             <span class="symbol">Fs</span>
-            <span class="name">Few-Shot Learning</span>
+            <span class="name">Few-Shot</span>
         </div>
-        <div class="element foundations" data-desc="Meta-Learning - Learning to learn">
+        <div class="element fundamentals" data-desc="Meta-Learning - Learning to learn">
             <span class="number">10</span>
             <span class="symbol">Mt</span>
-            <span class="name">Meta-Learning</span>
+            <span class="name">Meta-Learn</span>
         </div>
         
-        <!-- Period 3: Classical ML - Regression & Classification -->
+        <!-- Row 3: Classical ML -->
         <div class="element classical-ml" data-desc="Linear Regression - Predicting continuous values">
             <span class="number">11</span>
             <span class="symbol">Lr</span>
-            <span class="name">Linear Regression</span>
+            <span class="name">Linear Reg</span>
         </div>
-        <div class="element classical-ml" data-desc="Logistic Regression - Binary classification workhorse">
+        <div class="element classical-ml" data-desc="Logistic Regression - Binary classification">
             <span class="number">12</span>
             <span class="symbol">Lg</span>
-            <span class="name">Logistic Regression</span>
+            <span class="name">Logistic Reg</span>
         </div>
         <div class="element classical-ml" data-desc="Decision Tree - Tree-based splitting">
             <span class="number">13</span>
@@ -360,7 +327,7 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
         <div class="element classical-ml" data-desc="Gradient Boosting - Sequential error correction">
             <span class="number">20</span>
             <span class="symbol">Gb</span>
-            <span class="name">Gradient Boost</span>
+            <span class="name">Grad Boost</span>
         </div>
         <div class="element classical-ml" data-desc="LightGBM - Light gradient boosting machine">
             <span class="number">21</span>
@@ -372,17 +339,17 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Cb</span>
             <span class="name">CatBoost</span>
         </div>
-        <div class="element classical-ml" data-desc="Ridge Regression - L2 regularized regression">
+        <div class="element classical-ml" data-desc="Ridge Regression - L2 regularization">
             <span class="number">23</span>
             <span class="symbol">Ri</span>
             <span class="name">Ridge</span>
         </div>
-        <div class="element classical-ml" data-desc="Lasso - L1 regularized regression">
+        <div class="element classical-ml" data-desc="Lasso - L1 regularization">
             <span class="number">24</span>
             <span class="symbol">La</span>
             <span class="name">Lasso</span>
         </div>
-        <div class="element classical-ml" data-desc="Elastic Net - Combined L1+L2 regularization">
+        <div class="element classical-ml" data-desc="Elastic Net - L1+L2 regularization">
             <span class="number">25</span>
             <span class="symbol">En</span>
             <span class="name">Elastic Net</span>
@@ -397,14 +364,14 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Qd</span>
             <span class="name">QDA</span>
         </div>
-        <div class="element classical-ml" data-desc="Ensemble Methods - Combining multiple models">
+        <div class="element classical-ml" data-desc="Ensemble Methods - Combining models">
             <span class="number">28</span>
             <span class="symbol">Em</span>
             <span class="name">Ensemble</span>
         </div>
         
-        <!-- Period 4: Clustering & Dimensionality -->
-        <div class="element statistics" data-desc="K-Means Clustering - Centroid-based clustering">
+        <!-- Row 4: Clustering -->
+        <div class="element statistics" data-desc="K-Means - Centroid-based clustering">
             <span class="number">29</span>
             <span class="symbol">Km</span>
             <span class="name">K-Means</span>
@@ -414,17 +381,17 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Db</span>
             <span class="name">DBSCAN</span>
         </div>
-        <div class="element statistics" data-desc="Hierarchical Clustering - Tree-based clustering">
+        <div class="element statistics" data-desc="Hierarchical Clustering">
             <span class="number">31</span>
             <span class="symbol">Hc</span>
             <span class="name">Hierarchtic</span>
         </div>
-        <div class="element statistics" data-desc="Gaussian Mixture Model - Probabilistic clustering">
+        <div class="element statistics" data-desc="Gaussian Mixture Model">
             <span class="number">32</span>
             <span class="symbol">Gm</span>
             <span class="name">GMM</span>
         </div>
-        <div class="element statistics" data-desc="Principal Component Analysis - Linear dimensionality reduction">
+        <div class="element statistics" data-desc="PCA - Principal Component Analysis">
             <span class="number">33</span>
             <span class="symbol">Pc</span>
             <span class="name">PCA</span>
@@ -434,7 +401,7 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Ts</span>
             <span class="name">t-SNE</span>
         </div>
-        <div class="element statistics" data-desc="UMAP - Uniform manifold approximation">
+        <div class="element statistics" data-desc="UMAP - Manifold approximation">
             <span class="number">35</span>
             <span class="symbol">Um</span>
             <span class="name">UMAP</span>
@@ -444,32 +411,32 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Sd</span>
             <span class="name">SVD</span>
         </div>
-        <div class="element statistics" data-desc="Independent Component Analysis">
+        <div class="element statistics" data-desc="ICA - Independent Component Analysis">
             <span class="number">37</span>
             <span class="symbol">Ic</span>
             <span class="name">ICA</span>
         </div>
-        <div class="element statistics" data-desc="Factor Analysis - Latent variable modeling">
+        <div class="element statistics" data-desc="Factor Analysis - Latent variables">
             <span class="number">38</span>
             <span class="symbol">Fa</span>
-            <span class="name">Factor Analysis</span>
+            <span class="name">Factor</span>
         </div>
-        <div class="element statistics" data-desc="Non-negative Matrix Factorization">
+        <div class="element statistics" data-desc="NMF - Non-negative Matrix Factorization">
             <span class="number">39</span>
             <span class="symbol">Nm</span>
             <span class="name">NMF</span>
         </div>
-        <div class="element statistics" data-desc="Mean Shift - Mode-seeking clustering">
+        <div class="element statistics" data-desc="Mean Shift - Mode-seeking">
             <span class="number">40</span>
             <span class="symbol">Ms</span>
             <span class="name">Mean Shift</span>
         </div>
-        <div class="element statistics" data-desc="Spectral Clustering - Graph-based clustering">
+        <div class="element statistics" data-desc="Spectral Clustering">
             <span class="number">41</span>
             <span class="symbol">Sp</span>
             <span class="name">Spectral</span>
         </div>
-        <div class="element statistics" data-desc="HDBSCAN - Hierarchical density clustering">
+        <div class="element statistics" data-desc="HDBSCAN - Hierarchical density">
             <span class="number">42</span>
             <span class="symbol">Hd</span>
             <span class="name">HDBSCAN</span>
@@ -477,56 +444,56 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
         <div class="element statistics" data-desc="Isolation Forest - Anomaly detection">
             <span class="number">43</span>
             <span class="symbol">If</span>
-            <span class="name">Isolation Forest</span>
+            <span class="name">Isolation F</span>
         </div>
-        <div class="element statistics" data-desc="Local Outlier Factor">
+        <div class="element statistics" data-desc="LOF - Local Outlier Factor">
             <span class="number">44</span>
             <span class="symbol">Lo</span>
             <span class="name">LOF</span>
         </div>
-        <div class="element statistics" data-desc="Apriori - Association rule mining">
+        <div class="element statistics" data-desc="Apriori - Association rules">
             <span class="number">45</span>
             <span class="symbol">Ap</span>
             <span class="name">Apriori</span>
         </div>
-        <div class="element statistics" data-desc="FP-Growth - Frequent pattern mining">
+        <div class="element statistics" data-desc="FP-Growth - Frequent patterns">
             <span class="number">46</span>
             <span class="symbol">Fp</span>
             <span class="name">FP-Growth</span>
         </div>
         
-        <!-- Period 5: Neural Network Architectures -->
-        <div class="element deep-learning" data-desc="Perceptron - Single layer neural unit">
+        <!-- Row 5: Neural Networks -->
+        <div class="element deep-learning" data-desc="Perceptron - Single layer unit">
             <span class="number">47</span>
             <span class="symbol">Pn</span>
             <span class="name">Perceptron</span>
         </div>
-        <div class="element deep-learning" data-desc="Multi-Layer Perceptron - Fully connected network">
+        <div class="element deep-learning" data-desc="MLP - Multi-Layer Perceptron">
             <span class="number">48</span>
             <span class="symbol">Mp</span>
             <span class="name">MLP</span>
         </div>
-        <div class="element deep-learning" data-desc="Convolutional Neural Network - Spatial feature learning">
+        <div class="element deep-learning" data-desc="CNN - Convolutional Neural Network">
             <span class="number">49</span>
             <span class="symbol">Cn</span>
             <span class="name">CNN</span>
         </div>
-        <div class="element deep-learning" data-desc="Recurrent Neural Network - Sequential processing">
+        <div class="element deep-learning" data-desc="RNN - Recurrent Neural Network">
             <span class="number">50</span>
             <span class="symbol">Rn</span>
             <span class="name">RNN</span>
         </div>
-        <div class="element deep-learning" data-desc="Long Short-Term Memory - Gated recurrence">
+        <div class="element deep-learning" data-desc="LSTM - Long Short-Term Memory">
             <span class="number">51</span>
             <span class="symbol">Ls</span>
             <span class="name">LSTM</span>
         </div>
-        <div class="element deep-learning" data-desc="Gated Recurrent Unit - Simplified gating">
+        <div class="element deep-learning" data-desc="GRU - Gated Recurrent Unit">
             <span class="number">52</span>
             <span class="symbol">Gu</span>
             <span class="name">GRU</span>
         </div>
-        <div class="element deep-learning" data-desc="Autoencoder - Compression & reconstruction">
+        <div class="element deep-learning" data-desc="Autoencoder - Compression network">
             <span class="number">53</span>
             <span class="symbol">Ae</span>
             <span class="name">Autoencoder</span>
@@ -536,7 +503,7 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Rs</span>
             <span class="name">ResNet</span>
         </div>
-        <div class="element deep-learning" data-desc="U-Net - Encoder-decoder segmentation">
+        <div class="element deep-learning" data-desc="U-Net - Segmentation network">
             <span class="number">55</span>
             <span class="symbol">Un</span>
             <span class="name">U-Net</span>
@@ -551,17 +518,17 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Ef</span>
             <span class="name">EfficientNet</span>
         </div>
-        <div class="element deep-learning" data-desc="VGGNet - Deep convolutional network">
+        <div class="element deep-learning" data-desc="VGGNet - Deep convolution">
             <span class="number">58</span>
             <span class="symbol">Vg</span>
             <span class="name">VGGNet</span>
         </div>
-        <div class="element deep-learning" data-desc="Inception/GoogLeNet - Multi-scale convolutions">
+        <div class="element deep-learning" data-desc="Inception - Multi-scale convolutions">
             <span class="number">59</span>
             <span class="symbol">In</span>
             <span class="name">Inception</span>
         </div>
-        <div class="element deep-learning" data-desc="MobileNet - Efficient mobile architecture">
+        <div class="element deep-learning" data-desc="MobileNet - Mobile architecture">
             <span class="number">60</span>
             <span class="symbol">Mb</span>
             <span class="name">MobileNet</span>
@@ -571,39 +538,39 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Si</span>
             <span class="name">Siamese</span>
         </div>
-        <div class="element deep-learning" data-desc="Capsule Network - Part-whole relationships">
+        <div class="element deep-learning" data-desc="CapsNet - Capsule Network">
             <span class="number">62</span>
             <span class="symbol">Cp</span>
             <span class="name">CapsNet</span>
         </div>
-        <div class="element deep-learning" data-desc="Hopfield Network - Associative memory">
+        <div class="element deep-learning" data-desc="Hopfield - Associative memory">
             <span class="number">63</span>
             <span class="symbol">Hp</span>
             <span class="name">Hopfield</span>
         </div>
-        <div class="element deep-learning" data-desc="Neural Architecture Search">
+        <div class="element deep-learning" data-desc="NAS - Neural Architecture Search">
             <span class="number">64</span>
             <span class="symbol">Na</span>
             <span class="name">NAS</span>
         </div>
         
-        <!-- Period 6: Transformers & Attention -->
+        <!-- Row 6: Transformers -->
         <div class="element transformers" data-desc="Transformer - Self-attention architecture">
             <span class="number">65</span>
             <span class="symbol">Tf</span>
             <span class="name">Transformer</span>
         </div>
-        <div class="element transformers" data-desc="Self-Attention - Query-Key-Value mechanism">
+        <div class="element transformers" data-desc="Self-Attention mechanism">
             <span class="number">66</span>
             <span class="symbol">Sa</span>
-            <span class="name">Self-Attention</span>
+            <span class="name">Self-Attn</span>
         </div>
         <div class="element transformers" data-desc="BERT - Bidirectional encoder">
             <span class="number">67</span>
             <span class="symbol">Be</span>
             <span class="name">BERT</span>
         </div>
-        <div class="element transformers" data-desc="GPT - Generative pre-trained transformer">
+        <div class="element transformers" data-desc="GPT - Generative pre-trained">
             <span class="number">68</span>
             <span class="symbol">Gp</span>
             <span class="name">GPT</span>
@@ -613,7 +580,7 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">T5</span>
             <span class="name">T5</span>
         </div>
-        <div class="element transformers" data-desc="Vision Transformer - Images as patches">
+        <div class="element transformers" data-desc="ViT - Vision Transformer">
             <span class="number">70</span>
             <span class="symbol">Vt</span>
             <span class="name">ViT</span>
@@ -628,12 +595,12 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Ll</span>
             <span class="name">LLaMA</span>
         </div>
-        <div class="element transformers" data-desc="RoBERTa - Robustly optimized BERT">
+        <div class="element transformers" data-desc="RoBERTa - Optimized BERT">
             <span class="number">73</span>
             <span class="symbol">Ro</span>
             <span class="name">RoBERTa</span>
         </div>
-        <div class="element transformers" data-desc="XLNet - Permutation language model">
+        <div class="element transformers" data-desc="XLNet - Permutation model">
             <span class="number">74</span>
             <span class="symbol">Xl</span>
             <span class="name">XLNet</span>
@@ -643,7 +610,7 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Al</span>
             <span class="name">ALBERT</span>
         </div>
-        <div class="element transformers" data-desc="Swin Transformer - Shifted windows">
+        <div class="element transformers" data-desc="Swin - Shifted windows">
             <span class="number">76</span>
             <span class="symbol">Sw</span>
             <span class="name">Swin</span>
@@ -653,33 +620,33 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">De</span>
             <span class="name">DETR</span>
         </div>
-        <div class="element transformers" data-desc="Mixture of Experts - Sparse gating">
+        <div class="element transformers" data-desc="MoE - Mixture of Experts">
             <span class="number">78</span>
             <span class="symbol">Me</span>
             <span class="name">MoE</span>
         </div>
-        <div class="element transformers" data-desc="Multi-Head Attention - Parallel attention">
+        <div class="element transformers" data-desc="Multi-Head Attention">
             <span class="number">79</span>
             <span class="symbol">Mh</span>
             <span class="name">Multi-Head</span>
         </div>
-        <div class="element transformers" data-desc="Positional Encoding - Sequence position">
+        <div class="element transformers" data-desc="Positional Encoding">
             <span class="number">80</span>
             <span class="symbol">Pe</span>
-            <span class="name">Pos Encoding</span>
+            <span class="name">Pos Enc</span>
         </div>
-        <div class="element transformers" data-desc="Flash Attention - Memory efficient attention">
+        <div class="element transformers" data-desc="Flash Attention - Efficient attention">
             <span class="number">81</span>
             <span class="symbol">Fl</span>
             <span class="name">Flash Attn</span>
         </div>
         <div class="element transformers" data-desc="LoRA - Low-rank adaptation">
             <span class="number">82</span>
-            <span class="symbol">Lo</span>
+            <span class="symbol">Lr</span>
             <span class="name">LoRA</span>
         </div>
         
-        <!-- Period 7: Generative Models -->
+        <!-- Row 7: Generative -->
         <div class="element genertic" data-desc="GAN - Generative Adversarial Network">
             <span class="number">83</span>
             <span class="symbol">Ga</span>
@@ -690,12 +657,12 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Va</span>
             <span class="name">VAE</span>
         </div>
-        <div class="element genertic" data-desc="Diffusion Models - Denoising generation">
+        <div class="element genertic" data-desc="Diffusion - Denoising generation">
             <span class="number">85</span>
             <span class="symbol">Df</span>
             <span class="name">Diffusion</span>
         </div>
-        <div class="element genertic" data-desc="Stable Diffusion - Latent diffusion">
+        <div class="element genertic" data-desc="Stable Diffusion">
             <span class="number">86</span>
             <span class="symbol">St</span>
             <span class="name">Stable Diff</span>
@@ -705,27 +672,27 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Sg</span>
             <span class="name">StyleGAN</span>
         </div>
-        <div class="element genertic" data-desc="CycleGAN - Unpaired image translation">
+        <div class="element genertic" data-desc="CycleGAN - Unpaired translation">
             <span class="number">88</span>
             <span class="symbol">Cy</span>
             <span class="name">CycleGAN</span>
         </div>
-        <div class="element genertic" data-desc="Pix2Pix - Paired image translation">
+        <div class="element genertic" data-desc="Pix2Pix - Paired translation">
             <span class="number">89</span>
             <span class="symbol">Px</span>
             <span class="name">Pix2Pix</span>
         </div>
-        <div class="element genertic" data-desc="Normalizing Flows - Invertible transforms">
+        <div class="element genertic" data-desc="Normalizing Flows">
             <span class="number">90</span>
             <span class="symbol">Nf</span>
             <span class="name">Norm Flow</span>
         </div>
-        <div class="element genertic" data-desc="Boltzmann Machine - Energy-based model">
+        <div class="element genertic" data-desc="Boltzmann Machine">
             <span class="number">91</span>
             <span class="symbol">Bm</span>
             <span class="name">Boltzmann</span>
         </div>
-        <div class="element genertic" data-desc="RBM - Restricted Boltzmann Machine">
+        <div class="element genertic" data-desc="RBM - Restricted Boltzmann">
             <span class="number">92</span>
             <span class="symbol">Rb</span>
             <span class="name">RBM</span>
@@ -735,40 +702,40 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Dc</span>
             <span class="name">DCGAN</span>
         </div>
-        <div class="element genertic" data-desc="Energy-Based Model - Unnormalized density">
+        <div class="element genertic" data-desc="EBM - Energy-Based Model">
             <span class="number">94</span>
             <span class="symbol">Eb</span>
             <span class="name">EBM</span>
         </div>
-        <div class="element genertic" data-desc="DDPM - Denoising diffusion probabilistic">
+        <div class="element genertic" data-desc="DDPM - Denoising Diffusion">
             <span class="number">95</span>
             <span class="symbol">Dd</span>
             <span class="name">DDPM</span>
         </div>
-        <div class="element genertic" data-desc="Score Matching - Gradient of log-density">
+        <div class="element genertic" data-desc="Score Matching">
             <span class="number">96</span>
             <span class="symbol">Sm</span>
             <span class="name">Score Match</span>
         </div>
-        <div class="element genertic" data-desc="Autoregressive Model - Sequential generation">
+        <div class="element genertic" data-desc="Autoregressive generation">
             <span class="number">97</span>
             <span class="symbol">Ar</span>
             <span class="name">Autoregress</span>
         </div>
-        <div class="element genertic" data-desc="Neural Radiance Fields - 3D scene synthesis">
+        <div class="element genertic" data-desc="NeRF - Neural Radiance Fields">
             <span class="number">98</span>
             <span class="symbol">Nr</span>
             <span class="name">NeRF</span>
         </div>
     </div>
     
-    <!-- Lanthanide-style: NLP Methods -->
-    <div class="special-label">━━━ NLP Series (Natural Language Processing) ━━━</div>
+    <!-- NLP Series -->
+    <div class="special-label">NLP Series (Natural Language Processing)</div>
     <div class="special-rows">
         <div class="element nlp" data-desc="Tokenization - Text segmentation">
             <span class="number">99</span>
             <span class="symbol">Tk</span>
-            <span class="name">Tokenization</span>
+            <span class="name">Tokenize</span>
         </div>
         <div class="element nlp" data-desc="Word2Vec - Word embeddings">
             <span class="number">100</span>
@@ -780,22 +747,22 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Gv</span>
             <span class="name">GloVe</span>
         </div>
-        <div class="element nlp" data-desc="TF-IDF - Term frequency-inverse document frequency">
+        <div class="element nlp" data-desc="TF-IDF - Term frequency">
             <span class="number">102</span>
             <span class="symbol">Ti</span>
             <span class="name">TF-IDF</span>
         </div>
-        <div class="element nlp" data-desc="Named Entity Recognition">
+        <div class="element nlp" data-desc="NER - Named Entity Recognition">
             <span class="number">103</span>
             <span class="symbol">Ne</span>
             <span class="name">NER</span>
         </div>
-        <div class="element nlp" data-desc="Sentiment Analysis - Opinion mining">
+        <div class="element nlp" data-desc="Sentiment Analysis">
             <span class="number">104</span>
             <span class="symbol">Se</span>
             <span class="name">Sentiment</span>
         </div>
-        <div class="element nlp" data-desc="Topic Modeling - Document themes">
+        <div class="element nlp" data-desc="Topic Modeling">
             <span class="number">105</span>
             <span class="symbol">Tm</span>
             <span class="name">Topic Model</span>
@@ -805,27 +772,27 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Rg</span>
             <span class="name">RAG</span>
         </div>
-        <div class="element nlp" data-desc="RLHF - Reinforcement Learning Human Feedback">
+        <div class="element nlp" data-desc="RLHF - RL from Human Feedback">
             <span class="number">107</span>
             <span class="symbol">Rh</span>
             <span class="name">RLHF</span>
         </div>
-        <div class="element nlp" data-desc="Prompt Engineering - Instruction design">
+        <div class="element nlp" data-desc="Prompt Engineering">
             <span class="number">108</span>
             <span class="symbol">Pr</span>
             <span class="name">Prompting</span>
         </div>
-        <div class="element nlp" data-desc="Chain of Thought - Reasoning prompting">
+        <div class="element nlp" data-desc="CoT - Chain of Thought">
             <span class="number">109</span>
             <span class="symbol">Co</span>
             <span class="name">CoT</span>
         </div>
-        <div class="element nlp" data-desc="BPE - Byte Pair Encoding tokenization">
+        <div class="element nlp" data-desc="BPE - Byte Pair Encoding">
             <span class="number">110</span>
             <span class="symbol">Bp</span>
             <span class="name">BPE</span>
         </div>
-        <div class="element nlp" data-desc="Seq2Seq - Sequence to sequence">
+        <div class="element nlp" data-desc="Seq2Seq - Sequence to Sequence">
             <span class="number">111</span>
             <span class="symbol">Sq</span>
             <span class="name">Seq2Seq</span>
@@ -835,15 +802,15 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Tr</span>
             <span class="name">Translation</span>
         </div>
-        <div class="element nlp" data-desc="Question Answering systems">
+        <div class="element nlp" data-desc="Question Answering">
             <span class="number">113</span>
             <span class="symbol">Qa</span>
             <span class="name">QA</span>
         </div>
     </div>
     
-    <!-- Actinide-style: Reinforcement Learning -->
-    <div class="special-label">━━━ RL Series (Reinforcement Learning Algorithms) ━━━</div>
+    <!-- RL Series -->
+    <div class="special-label">RL Series (Reinforcement Learning Algorithms)</div>
     <div class="special-rows">
         <div class="element reinfortic" data-desc="Q-Learning - Value-based RL">
             <span class="number">114</span>
@@ -865,7 +832,7 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">A3</span>
             <span class="name">A3C</span>
         </div>
-        <div class="element reinfortic" data-desc="DDPG - Deep Deterministic Policy Gradient">
+        <div class="element reinfortic" data-desc="DDPG - Deep Deterministic PG">
             <span class="number">118</span>
             <span class="symbol">Dg</span>
             <span class="name">DDPG</span>
@@ -875,17 +842,17 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Sc</span>
             <span class="name">SAC</span>
         </div>
-        <div class="element reinfortic" data-desc="TRPO - Trust Region Policy Optimization">
+        <div class="element reinfortic" data-desc="TRPO - Trust Region Policy">
             <span class="number">120</span>
             <span class="symbol">Tp</span>
             <span class="name">TRPO</span>
         </div>
-        <div class="element reinfortic" data-desc="SARSA - State-Action-Reward-State-Action">
+        <div class="element reinfortic" data-desc="SARSA - On-policy TD">
             <span class="number">121</span>
             <span class="symbol">Sr</span>
             <span class="name">SARSA</span>
         </div>
-        <div class="element reinfortic" data-desc="Monte Carlo Tree Search">
+        <div class="element reinfortic" data-desc="MCTS - Monte Carlo Tree Search">
             <span class="number">122</span>
             <span class="symbol">Mc</span>
             <span class="name">MCTS</span>
@@ -895,37 +862,37 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Td</span>
             <span class="name">TD3</span>
         </div>
-        <div class="element reinfortic" data-desc="Policy Gradient - Direct policy optimization">
+        <div class="element reinfortic" data-desc="Policy Gradient">
             <span class="number">124</span>
             <span class="symbol">Pg</span>
             <span class="name">Policy Grad</span>
         </div>
-        <div class="element reinfortic" data-desc="Imitation Learning - Learning from demos">
+        <div class="element reinfortic" data-desc="Imitation Learning">
             <span class="number">125</span>
             <span class="symbol">Im</span>
             <span class="name">Imitation</span>
         </div>
-        <div class="element reinfortic" data-desc="Multi-Agent RL">
+        <div class="element reinfortic" data-desc="MARL - Multi-Agent RL">
             <span class="number">126</span>
             <span class="symbol">Ma</span>
             <span class="name">MARL</span>
         </div>
-        <div class="element reinfortic" data-desc="Reward Shaping - Reward engineering">
+        <div class="element reinfortic" data-desc="Reward Shaping">
             <span class="number">127</span>
             <span class="symbol">Rw</span>
-            <span class="name">Reward Shape</span>
+            <span class="name">Reward</span>
         </div>
-        <div class="element reinfortic" data-desc="Model-Based RL - World models">
+        <div class="element reinfortic" data-desc="Model-Based RL">
             <span class="number">128</span>
             <span class="symbol">Wr</span>
             <span class="name">Model RL</span>
         </div>
     </div>
-
-    <!-- Computer Vision Series -->
-    <div class="special-label">━━━ CV Series (Computer Vision) ━━━</div>
+    
+    <!-- CV Series -->
+    <div class="special-label">CV Series (Computer Vision)</div>
     <div class="special-rows">
-        <div class="element computer-vision" data-desc="Object Detection - Locating objects">
+        <div class="element computer-vision" data-desc="Object Detection">
             <span class="number">129</span>
             <span class="symbol">Od</span>
             <span class="name">Object Det</span>
@@ -935,62 +902,62 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="symbol">Yo</span>
             <span class="name">YOLO</span>
         </div>
-        <div class="element computer-vision" data-desc="Faster R-CNN - Region-based CNN">
+        <div class="element computer-vision" data-desc="R-CNN - Region CNN">
             <span class="number">131</span>
             <span class="symbol">Rc</span>
             <span class="name">R-CNN</span>
         </div>
-        <div class="element computer-vision" data-desc="Semantic Segmentation - Pixel classification">
+        <div class="element computer-vision" data-desc="Semantic Segmentation">
             <span class="number">132</span>
-            <span class="symbol">Sg</span>
-            <span class="name">Segmentation</span>
+            <span class="symbol">Ss</span>
+            <span class="name">Segment</span>
         </div>
-        <div class="element computer-vision" data-desc="Instance Segmentation - Object instances">
+        <div class="element computer-vision" data-desc="Instance Segmentation">
             <span class="number">133</span>
             <span class="symbol">Is</span>
             <span class="name">Instance Seg</span>
         </div>
-        <div class="element computer-vision" data-desc="Mask R-CNN - Instance segmentation">
+        <div class="element computer-vision" data-desc="Mask R-CNN">
             <span class="number">134</span>
             <span class="symbol">Mr</span>
             <span class="name">Mask RCNN</span>
         </div>
-        <div class="element computer-vision" data-desc="Optical Character Recognition">
+        <div class="element computer-vision" data-desc="OCR - Optical Character Recognition">
             <span class="number">135</span>
             <span class="symbol">Oc</span>
             <span class="name">OCR</span>
         </div>
-        <div class="element computer-vision" data-desc="Face Recognition - Identity verification">
+        <div class="element computer-vision" data-desc="Face Recognition">
             <span class="number">136</span>
             <span class="symbol">Fr</span>
             <span class="name">Face Recog</span>
         </div>
-        <div class="element computer-vision" data-desc="Pose Estimation - Body keypoints">
+        <div class="element computer-vision" data-desc="Pose Estimation">
             <span class="number">137</span>
             <span class="symbol">Po</span>
             <span class="name">Pose Est</span>
         </div>
-        <div class="element computer-vision" data-desc="Image Super Resolution">
+        <div class="element computer-vision" data-desc="Super Resolution">
             <span class="number">138</span>
             <span class="symbol">Su</span>
             <span class="name">Super Res</span>
         </div>
-        <div class="element computer-vision" data-desc="Style Transfer - Artistic rendering">
+        <div class="element computer-vision" data-desc="Style Transfer">
             <span class="number">139</span>
             <span class="symbol">Sy</span>
             <span class="name">Style Trans</span>
         </div>
-        <div class="element computer-vision" data-desc="Optical Flow - Motion estimation">
+        <div class="element computer-vision" data-desc="Optical Flow">
             <span class="number">140</span>
             <span class="symbol">Of</span>
             <span class="name">Optical Flow</span>
         </div>
-        <div class="element computer-vision" data-desc="Depth Estimation - 3D from 2D">
+        <div class="element computer-vision" data-desc="Depth Estimation">
             <span class="number">141</span>
             <span class="symbol">Dp</span>
             <span class="name">Depth Est</span>
         </div>
-        <div class="element computer-vision" data-desc="Action Recognition - Video understanding">
+        <div class="element computer-vision" data-desc="Action Recognition">
             <span class="number">142</span>
             <span class="symbol">Ac</span>
             <span class="name">Action Rec</span>
@@ -1001,332 +968,21 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
             <span class="name">Img Class</span>
         </div>
     </div>
-
-    <!-- Optimization & Search Series -->
-    <div class="special-label">━━━ Optimization & Search Series ━━━</div>
-    <div class="special-rows">
-        <div class="element optimization" data-desc="Gradient Descent - Iterative optimization">
-            <span class="number">144</span>
-            <span class="symbol">Gd</span>
-            <span class="name">Grad Descent</span>
-        </div>
-        <div class="element optimization" data-desc="Adam Optimizer - Adaptive moments">
-            <span class="number">145</span>
-            <span class="symbol">Ad</span>
-            <span class="name">Adam</span>
-        </div>
-        <div class="element optimization" data-desc="SGD - Stochastic Gradient Descent">
-            <span class="number">146</span>
-            <span class="symbol">Sg</span>
-            <span class="name">SGD</span>
-        </div>
-        <div class="element optimization" data-desc="Genetic Algorithm - Evolutionary optimization">
-            <span class="number">147</span>
-            <span class="symbol">Ge</span>
-            <span class="name">Genetic Alg</span>
-        </div>
-        <div class="element optimization" data-desc="Simulated Annealing - Probabilistic search">
-            <span class="number">148</span>
-            <span class="symbol">An</span>
-            <span class="name">Sim Anneal</span>
-        </div>
-        <div class="element optimization" data-desc="Particle Swarm - Swarm optimization">
-            <span class="number">149</span>
-            <span class="symbol">Ps</span>
-            <span class="name">PSO</span>
-        </div>
-        <div class="element optimization" data-desc="A* Search - Heuristic pathfinding">
-            <span class="number">150</span>
-            <span class="symbol">As</span>
-            <span class="name">A* Search</span>
-        </div>
-        <div class="element optimization" data-desc="Hill Climbing - Local search">
-            <span class="number">151</span>
-            <span class="symbol">Hi</span>
-            <span class="name">Hill Climb</span>
-        </div>
-        <div class="element optimization" data-desc="Bayesian Optimization - Surrogate modeling">
-            <span class="number">152</span>
-            <span class="symbol">Bo</span>
-            <span class="name">Bayes Opt</span>
-        </div>
-        <div class="element optimization" data-desc="Ant Colony - Pheromone-based search">
-            <span class="number">153</span>
-            <span class="symbol">Ac</span>
-            <span class="name">Ant Colony</span>
-        </div>
-        <div class="element optimization" data-desc="RMSprop - Root mean square propagation">
-            <span class="number">154</span>
-            <span class="symbol">Rm</span>
-            <span class="name">RMSprop</span>
-        </div>
-        <div class="element optimization" data-desc="AdaGrad - Adaptive gradient">
-            <span class="number">155</span>
-            <span class="symbol">Ag</span>
-            <span class="name">AdaGrad</span>
-        </div>
-        <div class="element optimization" data-desc="Beam Search - Pruned breadth search">
-            <span class="number">156</span>
-            <span class="symbol">Bs</span>
-            <span class="name">Beam Search</span>
-        </div>
-        <div class="element optimization" data-desc="Grid Search - Exhaustive hyperparameter search">
-            <span class="number">157</span>
-            <span class="symbol">Gr</span>
-            <span class="name">Grid Search</span>
-        </div>
-        <div class="element optimization" data-desc="Cross Validation - Model evaluation">
-            <span class="number">158</span>
-            <span class="symbol">Cv</span>
-            <span class="name">Cross Val</span>
-        </div>
-    </div>
-
-    <!-- Probabilistic & Bayesian Series -->
-    <div class="special-label">━━━ Probabilistic & Bayesian Series ━━━</div>
-    <div class="special-rows">
-        <div class="element probabilistic" data-desc="Bayesian Network - Probabilistic graphical model">
-            <span class="number">159</span>
-            <span class="symbol">Bn</span>
-            <span class="name">Bayes Net</span>
-        </div>
-        <div class="element probabilistic" data-desc="Hidden Markov Model">
-            <span class="number">160</span>
-            <span class="symbol">Hm</span>
-            <span class="name">HMM</span>
-        </div>
-        <div class="element probabilistic" data-desc="Conditional Random Field">
-            <span class="number">161</span>
-            <span class="symbol">Cr</span>
-            <span class="name">CRF</span>
-        </div>
-        <div class="element probabilistic" data-desc="Gaussian Process - Function distribution">
-            <span class="number">162</span>
-            <span class="symbol">Gp</span>
-            <span class="name">Gaussian Proc</span>
-        </div>
-        <div class="element probabilistic" data-desc="Maximum Likelihood Estimation">
-            <span class="number">163</span>
-            <span class="symbol">Ml</span>
-            <span class="name">MLE</span>
-        </div>
-        <div class="element probabilistic" data-desc="Maximum A Posteriori">
-            <span class="number">164</span>
-            <span class="symbol">Mp</span>
-            <span class="name">MAP</span>
-        </div>
-        <div class="element probabilistic" data-desc="Expectation Maximization">
-            <span class="number">165</span>
-            <span class="symbol">Em</span>
-            <span class="name">EM</span>
-        </div>
-        <div class="element probabilistic" data-desc="MCMC - Markov Chain Monte Carlo">
-            <span class="number">166</span>
-            <span class="symbol">Mc</span>
-            <span class="name">MCMC</span>
-        </div>
-        <div class="element probabilistic" data-desc="Variational Inference - Approximate inference">
-            <span class="number">167</span>
-            <span class="symbol">Vi</span>
-            <span class="name">Var Infer</span>
-        </div>
-        <div class="element probabilistic" data-desc="Gibbs Sampling - MCMC sampler">
-            <span class="number">168</span>
-            <span class="symbol">Gi</span>
-            <span class="name">Gibbs</span>
-        </div>
-        <div class="element probabilistic" data-desc="Thompson Sampling - Exploration strategy">
-            <span class="number">169</span>
-            <span class="symbol">Th</span>
-            <span class="name">Thompson</span>
-        </div>
-        <div class="element probabilistic" data-desc="Markov Random Field">
-            <span class="number">170</span>
-            <span class="symbol">Mf</span>
-            <span class="name">MRF</span>
-        </div>
-        <div class="element probabilistic" data-desc="Belief Propagation - Message passing">
-            <span class="number">171</span>
-            <span class="symbol">Bp</span>
-            <span class="name">Belief Prop</span>
-        </div>
-        <div class="element probabilistic" data-desc="Kalman Filter - State estimation">
-            <span class="number">172</span>
-            <span class="symbol">Kf</span>
-            <span class="name">Kalman</span>
-        </div>
-        <div class="element probabilistic" data-desc="Particle Filter - Sequential Monte Carlo">
-            <span class="number">173</span>
-            <span class="symbol">Pf</span>
-            <span class="name">Particle Filt</span>
-        </div>
-    </div>
-
-    <!-- Graph Neural Networks -->
-    <div class="special-label">━━━ Graph Neural Network Series ━━━</div>
-    <div class="special-rows">
-        <div class="element graph-nets" data-desc="Graph Convolutional Network">
-            <span class="number">174</span>
-            <span class="symbol">Gc</span>
-            <span class="name">GCN</span>
-        </div>
-        <div class="element graph-nets" data-desc="GraphSAGE - Inductive graph learning">
-            <span class="number">175</span>
-            <span class="symbol">Gs</span>
-            <span class="name">GraphSAGE</span>
-        </div>
-        <div class="element graph-nets" data-desc="Graph Attention Network">
-            <span class="number">176</span>
-            <span class="symbol">Gt</span>
-            <span class="name">GAT</span>
-        </div>
-        <div class="element graph-nets" data-desc="Message Passing Neural Network">
-            <span class="number">177</span>
-            <span class="symbol">Mg</span>
-            <span class="name">MPNN</span>
-        </div>
-        <div class="element graph-nets" data-desc="Node2Vec - Node embeddings">
-            <span class="number">178</span>
-            <span class="symbol">Nv</span>
-            <span class="name">Node2Vec</span>
-        </div>
-        <div class="element graph-nets" data-desc="DeepWalk - Random walk embeddings">
-            <span class="number">179</span>
-            <span class="symbol">Dw</span>
-            <span class="name">DeepWalk</span>
-        </div>
-        <div class="element graph-nets" data-desc="Knowledge Graph - Structured knowledge">
-            <span class="number">180</span>
-            <span class="symbol">Kg</span>
-            <span class="name">Knowledge Graph</span>
-        </div>
-        <div class="element graph-nets" data-desc="Graph RAG - Graph retrieval augmentation">
-            <span class="number">181</span>
-            <span class="symbol">Gg</span>
-            <span class="name">Graph RAG</span>
-        </div>
-    </div>
-    
-    <!-- Data Science & Statistics -->
-    <div class="special-label">━━━ Statistics & Data Science Fundamentals ━━━</div>
-    <div class="special-rows">
-        <div class="element data-ops" data-desc="Hypothesis Testing - Statistical inference">
-            <span class="number">182</span>
-            <span class="symbol">Ht</span>
-            <span class="name">Hypothesis</span>
-        </div>
-        <div class="element data-ops" data-desc="A/B Testing - Controlled experiments">
-            <span class="number">183</span>
-            <span class="symbol">Ab</span>
-            <span class="name">A/B Testing</span>
-        </div>
-        <div class="element data-ops" data-desc="Confidence Interval - Uncertainty bounds">
-            <span class="number">184</span>
-            <span class="symbol">Ci</span>
-            <span class="name">Conf Interval</span>
-        </div>
-        <div class="element data-ops" data-desc="ANOVA - Analysis of Variance">
-            <span class="number">185</span>
-            <span class="symbol">Av</span>
-            <span class="name">ANOVA</span>
-        </div>
-        <div class="element data-ops" data-desc="Bootstrapping - Resampling method">
-            <span class="number">186</span>
-            <span class="symbol">Bt</span>
-            <span class="name">Bootstrap</span>
-        </div>
-        <div class="element data-ops" data-desc="Feature Engineering - Feature creation">
-            <span class="number">187</span>
-            <span class="symbol">Fe</span>
-            <span class="name">Feature Eng</span>
-        </div>
-        <div class="element data-ops" data-desc="Data Augmentation - Training data expansion">
-            <span class="number">188</span>
-            <span class="symbol">Da</span>
-            <span class="name">Data Aug</span>
-        </div>
-        <div class="element data-ops" data-desc="ETL - Extract Transform Load">
-            <span class="number">189</span>
-            <span class="symbol">Et</span>
-            <span class="name">ETL</span>
-        </div>
-        <div class="element data-ops" data-desc="EDA - Exploratory Data Analysis">
-            <span class="number">190</span>
-            <span class="symbol">Ed</span>
-            <span class="name">EDA</span>
-        </div>
-        <div class="element data-ops" data-desc="Causal Inference - Cause-effect analysis">
-            <span class="number">191</span>
-            <span class="symbol">Ca</span>
-            <span class="name">Causal Inf</span>
-        </div>
-        <div class="element data-ops" data-desc="Time Series Analysis">
-            <span class="number">192</span>
-            <span class="symbol">Ts</span>
-            <span class="name">Time Series</span>
-        </div>
-        <div class="element data-ops" data-desc="ARIMA - Autoregressive Integrated Moving Average">
-            <span class="number">193</span>
-            <span class="symbol">Ar</span>
-            <span class="name">ARIMA</span>
-        </div>
-        <div class="element data-ops" data-desc="Correlation Analysis">
-            <span class="number">194</span>
-            <span class="symbol">Co</span>
-            <span class="name">Correlation</span>
-        </div>
-    </div>
-
-    <!-- Recommender Systems -->
-    <div class="special-label">━━━ Recommender & Application Systems ━━━</div>
-    <div class="special-rows">
-        <div class="element recommender" data-desc="Collaborative Filtering - User-item interactions">
-            <span class="number">195</span>
-            <span class="symbol">Cf</span>
-            <span class="name">Collab Filter</span>
-        </div>
-        <div class="element recommender" data-desc="Content-Based Filtering - Item features">
-            <span class="number">196</span>
-            <span class="symbol">Cb</span>
-            <span class="name">Content Filter</span>
-        </div>
-        <div class="element recommender" data-desc="Matrix Factorization - Latent factors">
-            <span class="number">197</span>
-            <span class="symbol">Mx</span>
-            <span class="name">Matrix Fact</span>
-        </div>
-        <div class="element recommender" data-desc="Neural Collaborative Filtering">
-            <span class="number">198</span>
-            <span class="symbol">Nc</span>
-            <span class="name">Neural CF</span>
-        </div>
-        <div class="element recommender" data-desc="Two-Tower Model - Dual encoder">
-            <span class="number">199</span>
-            <span class="symbol">Tt</span>
-            <span class="name">Two-Tower</span>
-        </div>
-        <div class="element recommender" data-desc="Learning to Rank - Ranking optimization">
-            <span class="number">200</span>
-            <span class="symbol">Ltr</span>
-            <span class="name">Learn2Rank</span>
-        </div>
-        <div class="element recommender" data-desc="Contextual Bandits - Online learning">
-            <span class="number">201</span>
-            <span class="symbol">Ct</span>
-            <span class="name">Bandits</span>
-        </div>
-    </div>
 </div>
 
 <!-- Legend -->
 <div class="legend">
     <div class="legend-item">
-        <div class="legend-color foundations"></div>
+        <div class="legend-color fundamentals"></div>
         <span>Foundations</span>
     </div>
     <div class="legend-item">
         <div class="legend-color classical-ml"></div>
         <span>Classical ML</span>
+    </div>
+    <div class="legend-item">
+        <div class="legend-color statistics"></div>
+        <span>Clustering/DimRed</span>
     </div>
     <div class="legend-item">
         <div class="legend-color deep-learning"></div>
@@ -1346,44 +1002,19 @@ background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
     </div>
     <div class="legend-item">
         <div class="legend-color reinfortic"></div>
-        <span>Reinforcement Learning</span>
+        <span>Reinforcement</span>
     </div>
     <div class="legend-item">
         <div class="legend-color computer-vision"></div>
         <span>Computer Vision</span>
     </div>
-    <div class="legend-item">
-        <div class="legend-color statistics"></div>
-        <span>Clustering/Dim Reduction</span>
-    </div>
-    <div class="legend-item">
-        <div class="legend-color optimization"></div>
-        <span>Optimization</span>
-    </div>
-    <div class="legend-item">
-        <div class="legend-color probabilistic"></div>
-        <span>Probabilistic/Bayesian</span>
-    </div>
-    <div class="legend-item">
-        <div class="legend-color graph-nets"></div>
-        <span>Graph Networks</span>
-    </div>
-    <div class="legend-item">
-        <div class="legend-color data-ops"></div>
-        <span>Statistics/Data Ops</span>
-    </div>
-    <div class="legend-item">
-        <div class="legend-color recommender"></div>
-        <span>Recommenders</span>
-    </div>
 </div>
 
 <div class="footer">
-    <p>🔬 <span class="formula">Intelligence = f(Data, Algorithms, Compute)</span> 🔬</p>
-    <p style="margin-top: 10px;">The Periodic Table of AI/ML/DS — 201 Elements of Machine Intelligence</p>
-    <p style="margin-top: 5px; font-size: 0.7rem; color: #5a6a8a;">Hover over elements for descriptions • Organized by complexity & domain</p>
+    <p class="formula">Intelligence = f(Data, Algorithms, Compute)</p>
+    <p style="margin-top: 10px;">Periodic Table of AI/ML/DS - 143 Elements | Hover for descriptions</p>
 </div>
-```
+
 
 </body>
 </html>
